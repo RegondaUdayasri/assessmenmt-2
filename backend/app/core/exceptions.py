@@ -23,3 +23,9 @@ class UnauthorizedError(AppError):
 
     status_code = 401
     headers = {"WWW-Authenticate": "Bearer"}
+
+
+class ForbiddenError(AppError):
+    """The caller is logged in, but lacks permission for this action."""
+
+    status_code = 403

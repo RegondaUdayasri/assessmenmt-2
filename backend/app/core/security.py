@@ -15,9 +15,12 @@ def hash_password(plain_password: str) -> str:
 
 def verify_password(plain_password: str, password_hash: str) -> bool:
     """Check a login attempt against a stored hash."""
-    return bcrypt.checkpw(
-        plain_password.encode("utf-8"), password_hash.encode("utf-8")
-    )
+    encoded = plain_password.encode("utf-8")
+    # bcrypt 5.x raises ValueError for inputs longer than 72 bytes. Because
+    # registration rejects >72-byte passwords, any longer input cannot match.
+    if len(encoded) > 72:
+        return False
+    return bcrypt.checkpw(encoded, password_hash.encode("utf-8"))
 
 
 def create_access_token(user_id: int) -> str:

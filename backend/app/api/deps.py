@@ -4,10 +4,10 @@ from fastapi import Depends
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.orm import Session
 
-from app.core.exceptions import UnauthorizedError
+from app.core.exceptions import ForbiddenError, UnauthorizedError
 from app.core.security import decode_access_token
 from app.database.session import get_db
-from app.models.user import User
+from app.models.user import ROLE_ADMIN, User
 
 # auto_error=False lets us send our own consistent 401 instead of FastAPI's.
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -29,3 +29,10 @@ def get_current_user(
     if user is None:
         raise UnauthorizedError("Invalid or expired token.")
     return user
+
+
+def require_admin(current_user: User = Depends(get_current_user)) -> User:
+    """Allow only admin users to continue; reject regular users with 403."""
+    if current_user.role != ROLE_ADMIN:
+        raise ForbiddenError("Admin access required.")
+    return current_user
