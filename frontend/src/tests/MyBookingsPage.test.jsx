@@ -90,3 +90,4 @@ describe("MyBookingsPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/cancelled/i);
   });
 });
+

@@ -70,3 +70,4 @@ export const bookingsApi = {
   myBookings: () => apiClient.get("/api/bookings/me"),
   cancel: (bookingId) => apiClient.post(`/api/bookings/${bookingId}/cancel`),
 };
+

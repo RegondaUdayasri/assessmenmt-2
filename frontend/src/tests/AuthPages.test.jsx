@@ -74,3 +74,4 @@ describe("Auth pages", () => {
     });
   });
 });
+

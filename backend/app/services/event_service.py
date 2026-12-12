@@ -92,3 +92,4 @@ def delete_event(db: Session, event_id: int) -> None:
     event = get_event_or_404(db, event_id)
     db.delete(event)
     db.commit()
+

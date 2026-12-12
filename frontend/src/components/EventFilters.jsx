@@ -168,3 +168,4 @@ export function EventFilters({ filters, onChange, onSearch, onReset }) {
     </form>
   );
 }
+

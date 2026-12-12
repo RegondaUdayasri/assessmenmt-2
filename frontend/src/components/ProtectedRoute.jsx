@@ -20,3 +20,4 @@ export function ProtectedRoute({ children, adminOnly = false }) {
 
   return children;
 }
+

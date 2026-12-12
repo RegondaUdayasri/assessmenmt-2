@@ -70,3 +70,4 @@ class EventRead(BaseModel):
     date_time: datetime
     ticket_price: float
     available_seats: int
+

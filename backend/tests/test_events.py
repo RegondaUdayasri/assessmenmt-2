@@ -297,3 +297,4 @@ def test_regular_user_cannot_delete_event(client, admin_headers, user_headers):
 def test_delete_missing_event_returns_404(client, admin_headers):
     response = client.delete("/api/events/99999", headers=admin_headers)
     assert response.status_code == 404
+

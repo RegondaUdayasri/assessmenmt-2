@@ -90,3 +90,4 @@ def delete_event(
     """Delete an event (Admin only)."""
     event_service.delete_event(db, event_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+

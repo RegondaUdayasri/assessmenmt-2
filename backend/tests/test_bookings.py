@@ -365,3 +365,4 @@ def test_cannot_cancel_booking_after_event_has_started(
     )
     assert res.status_code == 400
     assert "started" in res.json()["detail"].lower()
+
