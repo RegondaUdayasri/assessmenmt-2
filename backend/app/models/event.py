@@ -2,11 +2,16 @@
 from datetime import datetime
 from decimal import Decimal
 
+from typing import TYPE_CHECKING
+
 from sqlalchemy import CheckConstraint, DateTime, Integer, Numeric, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.time import utc_now
 from app.database.base import Base
+
+if TYPE_CHECKING:
+    from app.models.booking import Booking
 
 
 class Event(Base):
@@ -25,3 +30,8 @@ class Event(Base):
     ticket_price: Mapped[Decimal] = mapped_column(Numeric(10, 2))
     available_seats: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_now)
+
+    bookings: Mapped[list["Booking"]] = relationship(
+        back_populates="event",
+        cascade="all, delete-orphan",
+    )
