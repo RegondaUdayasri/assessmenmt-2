@@ -1,10 +1,18 @@
 """Application entry point: creates the FastAPI app and registers routes."""
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from app.api import auth
+from app.core.exceptions import AppError
 
 app = FastAPI(title="Event Ticket Booking System")
 app.include_router(auth.router)
+
+
+@app.exception_handler(AppError)
+async def handle_app_error(request: Request, exc: AppError) -> JSONResponse:
+    """Turn any business-rule error into a JSON response with the right status."""
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
 
 
 @app.get("/health")
