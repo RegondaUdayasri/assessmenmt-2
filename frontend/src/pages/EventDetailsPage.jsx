@@ -59,13 +59,17 @@ export function EventDetailsPage() {
   const handleBook = async (e) => {
     e.preventDefault();
     if (bookingDisabled) return;
+    const qty = Math.max(
+      1,
+      Math.min(parseInt(tickets || "1", 10) || 1, event.available_seats)
+    );
     setBusy(true);
     setFeedback(null);
     try {
-      const res = await bookingsApi.book(event.id, Number(tickets));
+      const res = await bookingsApi.book(event.id, qty);
       setEvent((prev) => ({
         ...prev,
-        available_seats: prev.available_seats - Number(tickets),
+        available_seats: prev.available_seats - qty,
       }));
       setTickets(1);
       setFeedback({
@@ -196,12 +200,22 @@ export function EventDetailsPage() {
                 disabled={started || soldOut}
                 value={tickets}
                 onChange={(e) => {
-                  const val = Math.max(1, parseInt(e.target.value || "1", 10));
+                  const raw = e.target.value;
+                  if (raw === "") {
+                    setTickets("");
+                    return;
+                  }
+                  const val = Math.max(1, parseInt(raw, 10) || 1);
                   setTickets(
                     event.available_seats > 0
                       ? Math.min(val, event.available_seats)
                       : 1
                   );
+                }}
+                onBlur={() => {
+                  if (tickets === "" || Number(tickets) < 1) {
+                    setTickets(1);
+                  }
                 }}
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm font-semibold focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100"
               />

@@ -28,9 +28,13 @@ export function EventCard({ event, onBook }) {
 
   const handleBookClick = async () => {
     if (disabled || !onBook) return;
+    const qty = Math.max(
+      1,
+      Math.min(parseInt(tickets || "1", 10) || 1, event.available_seats)
+    );
     setBookingBusy(true);
     try {
-      await onBook(event, Number(tickets));
+      await onBook(event, qty);
       setTickets(1);
     } finally {
       setBookingBusy(false);
@@ -113,12 +117,22 @@ export function EventCard({ event, onBook }) {
             disabled={started || soldOut}
             value={tickets}
             onChange={(e) => {
-              const val = Math.max(1, parseInt(e.target.value || "1", 10));
+              const raw = e.target.value;
+              if (raw === "") {
+                setTickets("");
+                return;
+              }
+              const val = Math.max(1, parseInt(raw, 10) || 1);
               setTickets(
                 event.available_seats > 0
                   ? Math.min(val, event.available_seats)
                   : 1
               );
+            }}
+            onBlur={() => {
+              if (tickets === "" || Number(tickets) < 1) {
+                setTickets(1);
+              }
             }}
             className="w-20 rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100 disabled:bg-slate-100 disabled:text-slate-400"
           />
