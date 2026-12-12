@@ -7,7 +7,7 @@ import os
 os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-for-automated-tests-only")
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.database.base import Base
 from app.database.session import get_db
@@ -28,6 +28,13 @@ def db_engine(tmp_path):
     Base.metadata.create_all(engine)
     yield engine
     engine.dispose()
+
+
+@pytest.fixture()
+def db_session(db_engine):
+    """A database session for tests that call the service layer directly."""
+    with Session(db_engine) as session:
+        yield session
 
 
 @pytest.fixture()

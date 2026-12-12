@@ -161,3 +161,10 @@ def test_me_with_token_missing_subject_returns_401(client):
     response = client.get(ME_URL, headers=auth_header(token))
 
     assert response.status_code == 401
+
+
+def test_login_with_overlong_password_returns_401_not_a_crash(client, registered_user):
+    response = login(client, password="é" * 40)  # 80 bytes, over bcrypt's limit
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid email or password."
