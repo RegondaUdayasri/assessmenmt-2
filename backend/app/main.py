@@ -2,11 +2,12 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from app.api import auth
+from app.api import auth, events
 from app.core.exceptions import AppError
 
 app = FastAPI(title="Event Ticket Booking System")
 app.include_router(auth.router)
+app.include_router(events.router)
 
 
 @app.exception_handler(AppError)

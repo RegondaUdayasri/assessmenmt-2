@@ -29,3 +29,15 @@ class ForbiddenError(AppError):
     """The caller is logged in, but lacks permission for this action."""
 
     status_code = 403
+
+
+class NotFoundError(AppError):
+    """The requested record does not exist."""
+
+    status_code = 404
+
+
+class BadRequestError(AppError):
+    """The request violates a domain business rule."""
+
+    status_code = 400
