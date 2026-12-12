@@ -1,5 +1,10 @@
 """Shared pytest fixtures."""
 import pytest
+import os
+
+# Settings are read when the app is imported, so the test secret must be set
+# first. It is a throwaway value used only by automated tests.
+os.environ.setdefault("JWT_SECRET_KEY", "test-secret-key-for-automated-tests-only")
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
