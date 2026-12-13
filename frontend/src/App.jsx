@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { ProtectedRoute } from "./components/ProtectedRoute";
+import { SiteFooter } from "./components/SiteFooter";
 import { AuthProvider } from "./context/AuthContext";
 import { AdminCreateEventPage } from "./pages/AdminCreateEventPage";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
@@ -13,7 +14,7 @@ import { RegisterPage } from "./pages/RegisterPage";
 
 export function AppRoutes() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="min-h-screen bg-[#090911] text-white">
       <Navbar />
       <Routes>
         <Route path="/login" element={<LoginPage />} />
@@ -71,6 +72,7 @@ export function AppRoutes() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <SiteFooter />
     </div>
   );
 }

@@ -87,19 +87,23 @@ export function AdminDashboardPage() {
   ).length;
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+    <main className="min-h-screen bg-[#090911] px-4 py-9 text-white sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
+            StagePass management
+          </p>
+          <h1 className="mt-1 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
             Admin Dashboard
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-400">
             Create events, update details, add seat inventory, or remove events.
           </p>
         </div>
         <Link
           to="/admin/events/new"
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110"
         >
           <Plus className="h-4 w-4" />
           Add Event
@@ -108,27 +112,27 @@ export function AdminDashboardPage() {
 
       {/* Summary metrics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11111d] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Total Events
           </p>
-          <p className="mt-1 text-2xl font-bold text-slate-900">
+          <p className="mt-1 text-2xl font-bold text-white">
             {events.length}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11111d] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Upcoming Events
           </p>
-          <p className="mt-1 text-2xl font-bold text-emerald-600">
+          <p className="mt-1 text-2xl font-bold text-emerald-300">
             {upcomingCount}
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#11111d] p-5">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
             Total Available Seats
           </p>
-          <p className="mt-1 text-2xl font-bold text-indigo-600">
+          <p className="mt-1 text-2xl font-bold text-violet-300">
             {totalSeats}
           </p>
         </div>
@@ -145,18 +149,18 @@ export function AdminDashboardPage() {
       {loading ? (
         <LoadingSpinner label="Loading admin inventory..." />
       ) : events.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center">
-          <p className="text-base font-semibold text-slate-900">
+        <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.025] py-16 text-center">
+          <p className="text-base font-semibold text-white">
             No events created yet
           </p>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-400">
             Click &ldquo;Add Event&rdquo; to publish your first event.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <div className="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#11111d]">
+          <table className="min-w-full divide-y divide-white/[0.08] text-left text-sm">
+            <thead className="bg-white/[0.03] text-xs font-semibold uppercase tracking-wide text-slate-400">
               <tr>
                 <th className="px-4 py-3">Event</th>
                 <th className="px-4 py-3">Schedule &amp; Venue</th>
@@ -166,13 +170,13 @@ export function AdminDashboardPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-white/[0.06]">
               {events.map((event) => {
                 const started = isEventStarted(event.date_time);
                 return (
-                  <tr key={event.id} className="hover:bg-slate-50/70">
+                  <tr key={event.id} className="transition hover:bg-white/[0.025]">
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-semibold text-white">
                         {event.name}
                       </p>
                       <p className="font-mono text-xs text-slate-500">
@@ -182,17 +186,17 @@ export function AdminDashboardPage() {
                         </span>
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-600">
+                    <td className="px-4 py-3.5 text-slate-300">
                       <p>{formatDateTime(event.date_time)}</p>
                       <p className="text-xs text-slate-500">
                         {event.venue}
                         {started ? " (Started)" : ""}
                       </p>
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
+                    <td className="px-4 py-3.5 font-semibold text-white">
                       {formatCurrency(event.ticket_price)}
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-slate-900">
+                    <td className="px-4 py-3.5 font-semibold text-white">
                       {event.available_seats}
                     </td>
                     <td className="px-4 py-3.5">
@@ -210,12 +214,12 @@ export function AdminDashboardPage() {
                               [event.id]: e.target.value,
                             }))
                           }
-                          className="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-indigo-500 focus:outline-none"
+                          className="w-20 rounded-lg border border-white/10 bg-[#191925] px-2.5 py-1.5 text-xs text-white outline-none focus:border-violet-400"
                         />
                         <button
                           type="button"
                           onClick={() => handleAddSeats(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-violet-300/20 bg-violet-300/10 px-2.5 py-1.5 text-xs font-semibold text-violet-200 hover:bg-violet-300/20"
                         >
                           <PlusCircle className="h-3.5 w-3.5" />
                           Add
@@ -226,7 +230,7 @@ export function AdminDashboardPage() {
                       <div className="inline-flex items-center gap-2">
                         <Link
                           to={`/admin/events/${event.id}/edit`}
-                          className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+                          className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:bg-white/[0.06]"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                           Edit
@@ -234,7 +238,7 @@ export function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => handleDelete(event)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-rose-200 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-50"
+                          className="inline-flex items-center gap-1 rounded-lg border border-rose-300/20 px-2.5 py-1.5 text-xs font-medium text-rose-200 hover:bg-rose-400/10"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete
@@ -248,6 +252,7 @@ export function AdminDashboardPage() {
           </table>
         </div>
       )}
+      </div>
     </main>
   );
 }

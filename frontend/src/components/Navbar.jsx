@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { CalendarDays, LogOut, Menu, ShieldCheck, Ticket, X } from "lucide-react";
+import {
+  CalendarDays,
+  LogOut,
+  Menu,
+  ShieldCheck,
+  Ticket,
+  X,
+} from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
 export function Navbar() {
@@ -15,37 +22,38 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `rounded-full px-3.5 py-2 text-sm font-medium transition ${
       isActive
-        ? "bg-indigo-50 text-indigo-700"
-        : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+        ? "bg-violet-400/10 text-violet-200"
+        : "text-slate-400 hover:bg-white/[0.05] hover:text-white"
     }`;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#090911]/90 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-2 text-lg font-bold tracking-tight text-slate-900"
+          className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-white"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
-            <Ticket className="h-5 w-5" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-[0_5px_18px_rgba(139,92,246,0.28)]">
+            <Ticket className="h-[18px] w-[18px]" />
           </span>
-          <span>StagePass</span>
+          <span>
+            Stage<span className="text-violet-300">Pass</span>
+          </span>
         </Link>
 
-        {/* Desktop navigation */}
         <nav className="hidden items-center gap-1 md:flex">
           {isAuthenticated ? (
             <>
               <NavLink to="/" end className={navLinkClass}>
                 <span className="inline-flex items-center gap-1.5">
                   <CalendarDays className="h-4 w-4" />
-                  Events
+                  Discover
                 </span>
               </NavLink>
               <NavLink to="/bookings" className={navLinkClass}>
-                My Bookings
+                My bookings
               </NavLink>
               {isAdmin && (
                 <NavLink to="/admin" className={navLinkClass}>
@@ -55,19 +63,19 @@ export function Navbar() {
                   </span>
                 </NavLink>
               )}
-              <div className="ml-3 flex items-center gap-3 border-l border-slate-200 pl-4">
+              <div className="ml-3 flex items-center gap-3 border-l border-white/10 pl-4">
                 <div className="text-right">
-                  <p className="text-xs font-semibold text-slate-900">
+                  <p className="text-xs font-semibold text-white">
                     {user.full_name}
                   </p>
-                  <p className="text-[11px] uppercase tracking-wide text-slate-500">
+                  <p className="text-[10px] uppercase tracking-[0.12em] text-slate-500">
                     {user.role}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:border-white/20 hover:bg-white/[0.05] hover:text-white"
                 >
                   <LogOut className="h-4 w-4" />
                   Logout
@@ -81,34 +89,31 @@ export function Navbar() {
               </NavLink>
               <Link
                 to="/register"
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700"
+                className="rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 text-sm font-bold text-white transition hover:brightness-110"
               >
-                Create account
+                Get started
               </Link>
             </div>
           )}
         </nav>
 
-        {/* Mobile menu toggle */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden"
+          className="rounded-xl border border-white/10 p-2 text-slate-300 transition hover:bg-white/[0.06] md:hidden"
           aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 py-3 md:hidden">
+        <div className="border-t border-white/[0.07] bg-[#10101a] px-4 py-4 md:hidden">
           {isAuthenticated ? (
             <div className="flex flex-col gap-1.5">
-              <div className="mb-2 rounded-lg bg-slate-50 px-3 py-2">
-                <p className="text-sm font-semibold text-slate-900">
-                  {user.full_name}
-                </p>
+              <div className="mb-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5">
+                <p className="text-sm font-semibold text-white">{user.full_name}</p>
                 <p className="text-xs text-slate-500">
                   {user.email} · {user.role}
                 </p>
@@ -119,14 +124,14 @@ export function Navbar() {
                 className={navLinkClass}
                 onClick={() => setMenuOpen(false)}
               >
-                Events
+                Discover events
               </NavLink>
               <NavLink
                 to="/bookings"
                 className={navLinkClass}
                 onClick={() => setMenuOpen(false)}
               >
-                My Bookings
+                My bookings
               </NavLink>
               {isAdmin && (
                 <NavLink
@@ -134,13 +139,13 @@ export function Navbar() {
                   className={navLinkClass}
                   onClick={() => setMenuOpen(false)}
                 >
-                  Admin Dashboard
+                  Admin dashboard
                 </NavLink>
               )}
               <button
                 type="button"
                 onClick={handleLogout}
-                className="mt-2 flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100"
+                className="mt-2 flex items-center gap-2 rounded-xl border border-white/10 px-3 py-2.5 text-left text-sm font-medium text-slate-300 hover:bg-white/[0.05]"
               >
                 <LogOut className="h-4 w-4" />
                 Logout
@@ -155,13 +160,13 @@ export function Navbar() {
               >
                 Sign in
               </NavLink>
-              <NavLink
+              <Link
                 to="/register"
-                className={navLinkClass}
+                className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2.5 text-center text-sm font-bold text-white"
                 onClick={() => setMenuOpen(false)}
               >
                 Create account
-              </NavLink>
+              </Link>
             </div>
           )}
         </div>
@@ -169,4 +174,3 @@ export function Navbar() {
     </header>
   );
 }
-

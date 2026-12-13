@@ -51,10 +51,13 @@ export function AdminEditEventPage() {
   }
 
   return (
-    <main className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Edit Event</h1>
-        <p className="mt-1 text-sm text-slate-500">
+    <main className="min-h-screen bg-[#090911] px-4 py-9 text-white sm:px-6">
+      <div className="mx-auto max-w-2xl rounded-3xl border border-white/[0.08] bg-[#11111d] p-6 sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-violet-300">
+          Admin workspace
+        </p>
+        <h1 className="mt-1 text-2xl font-bold text-white">Edit Event</h1>
+        <p className="mt-1 text-sm text-slate-400">
           Update event details, schedule, ticket pricing, or seat count.
         </p>
 

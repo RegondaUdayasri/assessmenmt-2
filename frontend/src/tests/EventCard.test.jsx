@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi } from "vitest";
@@ -34,6 +34,7 @@ describe("EventCard", () => {
     const { event } = renderCard({}, onBook);
 
     expect(screen.getByText("Rock Fest")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Rock Fest event" })).toBeInTheDocument();
     expect(screen.getByText("City Arena")).toBeInTheDocument();
     expect(screen.getByText("20")).toBeInTheDocument();
 
@@ -46,6 +47,14 @@ describe("EventCard", () => {
     await user.click(bookBtn);
 
     expect(onBook).toHaveBeenCalledWith(event, 3);
+  });
+
+  it("shows a branded fallback when an event image fails to load", () => {
+    renderCard();
+
+    fireEvent.error(screen.getByRole("img", { name: "Rock Fest event" }));
+
+    expect(screen.getByText("StagePass")).toBeInTheDocument();
   });
 
   it("disables booking button when event is sold out", () => {

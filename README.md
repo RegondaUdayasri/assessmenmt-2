@@ -30,6 +30,7 @@ Event ticketing platforms must enforce strict business rules around uniqueness, 
 - Multi-criteria search (`GET /api/events/search`) by `name`, `venue`, `category`, date range (`start_date`, `end_date`), and price range (`min_price`, `max_price`).
 - Admin-only event creation, editing, deletion, and seat addition (`POST`, `PUT`, `DELETE`, `POST /add-seats`).
 - Duplicate `event_code` prevention (`409 Conflict`).
+- Idempotent demo catalog seeding with 15 fictional Hyderabad events, dates relative to seed time, varied INR prices and availability, and no updates to existing event records.
 
 ### Ticket Booking & Cancellation
 - Whole-number ticket booking (`>= 1`) with non-negative SQL `CHECK` constraints.
@@ -192,6 +193,15 @@ Push-Location backend
 Pop-Location
 ```
 
+Seed the fictional demo events (also ensures the default StagePass admin exists):
+```powershell
+Push-Location backend
+..\.venv\Scripts\python.exe -m app.seed_demo
+Pop-Location
+```
+
+The demo event codes make repeated runs safe: existing events and bookings are left untouched. Demo event dates are calculated relative to the day the command runs.
+
 ### Frontend Setup
 ```powershell
 Push-Location frontend
@@ -258,8 +268,8 @@ Pop-Location
 
 ## 12. Test Results and Coverage
 
-- **Backend (`pytest`)**: **74 passed** in 46.52s with **94% overall line coverage** (`100%` across `app/api/*`, `app/models/*`, `app/schemas/*`, `app/services/auth_service.py`, `app/services/event_service.py`, and `app/services/user_service.py`; `94%` on `app/services/booking_service.py`). Includes multi-threaded concurrent booking tests (`ThreadPoolExecutor`) verifying zero seat overselling.
-- **Frontend (`vitest`)**: **7 passed across 4 test files** covering `EventCard`, `EventsDashboardPage`, `MyBookingsPage`, and `LoginPage` / `RegisterPage`.
+- **Backend (`pytest`)**: **76 passed** with **94% overall line coverage** after adding demo-seed idempotence and preservation tests. Includes multi-threaded concurrent booking tests (`ThreadPoolExecutor`) verifying zero seat overselling.
+- **Frontend (`vitest`)**: **10 passed across 4 test files**, including event artwork fallback, category filtering, and password visibility. The production Vite build also completes successfully.
 
 Full saved outputs are included in:
 - [`test-reports/backend-coverage.txt`](test-reports/backend-coverage.txt)
@@ -268,6 +278,8 @@ Full saved outputs are included in:
 ---
 
 ## 13. Screenshots
+
+The existing screenshot files are from the earlier assessment build and are retained as historical references; they have not been recaptured for the current redesign.
 
 | Screen | Preview |
 | --- | --- |
@@ -285,11 +297,13 @@ Full saved outputs are included in:
 ### Tools Used
 - **Claude**: Used during the initial phase to design the project structure, database/fixture setup, user registration validation, and JWT login flow.
 - **Google Antigravity (Gemini)**: Used to complete the admin seeding and `require_admin` guard, Event Management APIs and search, Ticket Booking and Cancellation with concurrency-safe SQL updates, the React + Vite + Tailwind CSS frontend SPA, Vitest frontend tests, headless browser verification screenshots, and this documentation.
+- **Copilot SDK in VS Code**: Assisted with the StagePass visual redesign, API-backed discovery and event pages, responsive authentication/booking/admin styling, Hyderabad demo-event seeding, and focused regression tests in this update.
 
 ### How AI Assisted Across the Lifecycle
 - **Architecture Design**: Brainstormed the layered FastAPI structure (`api` -> `schemas` -> `services` -> `models`), SQLite concurrency strategy using atomic conditional SQL `UPDATE` statements (`WHERE available_seats >= tickets`), and React routing/context boundaries.
 - **Test-Driven Development**: Generated failing Red-phase test suites first (registration rules, JWT tampering/expiration, admin role checks, event CRUD/search, multi-threaded concurrent booking race tests, and React component/page tests) before implementing Green-phase code.
 - **Debugging**: Diagnosed a `bcrypt` 5.x `ValueError` on >72-byte login passwords, a missing `Session` import in the `db_session` fixture, and an input-clearing UX bug caught by React Testing Library where clearing the ticket quantity input snapped back to `1` before typing a new number.
+- **Current redesign**: Used Copilot SDK assistance to refine the dark nightlife visual system, add category-based discovery and graceful event-image fallbacks, and verify that the sample catalog is future-dated, repeatable, and non-destructive to existing records. Reviewed and ran the added tests and frontend build.
 
 ### Decisions I Made & Verification
 - Chose atomic conditional `UPDATE` statements plus `PRAGMA busy_timeout=5000` over Python-level locks so concurrency safety works reliably across worker threads and connections.

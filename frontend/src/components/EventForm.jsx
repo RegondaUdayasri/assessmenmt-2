@@ -44,7 +44,7 @@ export function EventForm({
         <div>
           <label
             htmlFor="event-code"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-200"
           >
             Event Code
           </label>
@@ -55,14 +55,14 @@ export function EventForm({
             placeholder="e.g. CONF-2027"
             value={form.event_code}
             onChange={handleChange("event_code")}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="event-category"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-200"
           >
             Category
           </label>
@@ -70,8 +70,14 @@ export function EventForm({
             id="event-category"
             value={form.category}
             onChange={handleChange("category")}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           >
+            <option value="concerts">Music &amp; Concerts</option>
+            <option value="dj nights">DJ Nights</option>
+            <option value="nightlife">Nightlife &amp; Parties</option>
+            <option value="festivals">Festivals</option>
+            <option value="workshops">Workshops</option>
+            <option value="conferences">Conferences</option>
             <option value="concert">Concert</option>
             <option value="conference">Conference</option>
             <option value="sports">Sports</option>
@@ -84,7 +90,7 @@ export function EventForm({
       <div>
         <label
           htmlFor="event-name"
-          className="block text-sm font-medium text-slate-700"
+          className="block text-sm font-medium text-slate-200"
         >
           Event Name
         </label>
@@ -95,7 +101,7 @@ export function EventForm({
           placeholder="e.g. Global AI Builders Summit"
           value={form.name}
           onChange={handleChange("name")}
-          className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+          className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
         />
       </div>
 
@@ -103,7 +109,7 @@ export function EventForm({
         <div>
           <label
             htmlFor="event-venue"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-200"
           >
             Venue
           </label>
@@ -114,14 +120,14 @@ export function EventForm({
             placeholder="e.g. Symphony Hall"
             value={form.venue}
             onChange={handleChange("venue")}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="event-datetime"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-200"
           >
             Date &amp; Time
           </label>
@@ -131,7 +137,7 @@ export function EventForm({
             required
             value={form.date_time}
             onChange={handleChange("date_time")}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           />
         </div>
       </div>
@@ -142,7 +148,7 @@ export function EventForm({
             htmlFor="event-price"
             className="block text-sm font-medium text-slate-700"
           >
-            Ticket Price (USD)
+            Ticket Price (INR)
           </label>
           <input
             id="event-price"
@@ -153,14 +159,14 @@ export function EventForm({
             placeholder="49.99"
             value={form.ticket_price}
             onChange={handleChange("ticket_price")}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           />
         </div>
 
         <div>
           <label
             htmlFor="event-seats"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-sm font-medium text-slate-200"
           >
             Available Seats
           </label>
@@ -173,7 +179,7 @@ export function EventForm({
             placeholder="150"
             value={form.available_seats}
             onChange={handleChange("available_seats")}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
+            className="mt-1 w-full rounded-xl border border-white/10 bg-[#151520] px-3.5 py-2.5 text-sm text-white outline-none focus:border-violet-400 focus:ring-2 focus:ring-violet-400/20"
           />
         </div>
       </div>
@@ -181,14 +187,14 @@ export function EventForm({
       <div className="flex items-center justify-end gap-3 pt-2">
         <Link
           to="/admin"
-          className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+          className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-medium text-slate-300 transition hover:bg-white/[0.05]"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={busy}
-          className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-60"
+          className="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
         >
           {busy ? "Saving..." : submitLabel}
         </button>

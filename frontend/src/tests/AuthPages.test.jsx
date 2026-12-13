@@ -48,6 +48,25 @@ describe("Auth pages", () => {
     );
   });
 
+  it("allows the login password to be shown and hidden", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <LoginPage />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    const password = screen.getByLabelText(/Password/i);
+    expect(password).toHaveAttribute("type", "password");
+    await user.click(screen.getByRole("button", { name: "Show" }));
+    expect(password).toHaveAttribute("type", "text");
+    await user.click(screen.getByRole("button", { name: "Hide" }));
+    expect(password).toHaveAttribute("type", "password");
+  });
+
   it("submits valid registration details", async () => {
     const user = userEvent.setup();
     authApi.register.mockResolvedValue({

@@ -74,5 +74,25 @@ describe("EventsDashboardPage", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent(/Booked 2 ticket/i);
     expect(screen.getByText("10")).toBeInTheDocument();
   });
+
+  it("filters events by a discovery category using the search API", async () => {
+    const user = userEvent.setup();
+    eventsApi.list.mockResolvedValue({ data: [] });
+    eventsApi.search.mockResolvedValue({ data: [] });
+
+    render(
+      <MemoryRouter>
+        <EventsDashboardPage />
+      </MemoryRouter>
+    );
+
+    await user.click(await screen.findByRole("button", { name: /DJ Nights/i }));
+
+    await waitFor(() => {
+      expect(eventsApi.search).toHaveBeenCalledWith(
+        expect.objectContaining({ category: "dj nights" })
+      );
+    });
+  });
 });
 
